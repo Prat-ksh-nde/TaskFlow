@@ -78,6 +78,12 @@ const getTasks = async (req, res) => {
 // @desc    Update a task
 // @route   PUT /api/tasks/:id
 const updateTask = async (req, res) => {
+    if (!require("mongoose").isValidObjectId(req.params.id)) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid task ID"
+    });
+}
     try {
         const allowedFields = [
             "title",
@@ -135,6 +141,12 @@ const updateTask = async (req, res) => {
 // @desc    Delete a task
 // @route   DELETE /api/tasks/:id
 const deleteTask = async (req, res) => {
+    if (!require("mongoose").isValidObjectId(req.params.id)) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid task ID"
+    });
+}
     try {
         const task = await Task.findOneAndDelete({
             _id: req.params.id,

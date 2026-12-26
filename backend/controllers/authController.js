@@ -70,13 +70,20 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Registration error:", error);
+    console.error("Registration error:", error);
 
-        return res.status(500).json({
+    if (error.code === 11000) {
+        return res.status(409).json({
             success: false,
-            message: "Server error during registration"
+            message: "Email is already registered"
         });
     }
+
+    return res.status(500).json({
+        success: false,
+        message: "Server error during registration"
+    });
+}
 };
 
 // LOGIN USER
